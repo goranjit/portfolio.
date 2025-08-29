@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CET138 Full Stack Development Portfolio</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-light: #ecf0f1;
+            --bg-dark: #34495e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Container and Grid System */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+
+        .col-lg-6, .col-lg-8, .col-md-4, .col-md-6, .col-12, .col-6, .col-4 {
+            padding: 0 15px;
+        }
+
+        .col-12 { width: 100%; }
+        .col-6 { width: 50%; }
+        .col-4 { width: 33.333%; }
+        .col-lg-6 { width: 50%; }
+        .col-lg-8 { width: 66.666%; }
+        .col-md-4 { width: 33.333%; }
+        .col-md-6 { width: 50%; }
+
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .text-center { text-align: center; }
+        .text-md-end { text-align: right; }
+        .mb-3 { margin-bottom: 1rem; }
+        .mt-3 { margin-top: 1rem; }
+        .mt-4 { margin-top: 1.5rem; }
+        .my-4 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+        .me-2 { margin-right: 0.5rem; }
+        .py-3 { padding-top: 1rem; padding-bottom: 1rem; }
+        .p-3 { padding: 1rem; }
+        .g-2 > * { margin: 0.25rem; }
+
+        /* Form Controls */
+        .form-control {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .input-group {
+            display: flex;
+        }
+
+        .input-group .form-control {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .input-group .btn {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.375rem;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-outline-warning {
+            background-color: transparent;
+            color: #f39c12;
+            border: 1px solid #f39c12;
+        }
+
+        .btn-outline-warning:hover {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .btn-outline-danger {
+            background-color: transparent;
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+        }
+
+        .btn-outline-danger:hover {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-light {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #dee2e6;
+        }
+
+        .btn-light:hover {
+            background-color: #e2e6ea;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        /* Background Colors */
+        .bg-primary { background-color: var(--secondary-color) !important; color: white; }
+        .bg-success { background-color: #28a745 !important; color: white; }
+        .bg-warning { background-color: #ffc107 !important; color: white; }
+        .bg-info { background-color: #17a2b8 !important; color: white; }
+        .bg-secondary { background-color: #6c757d !important; color: white; }
+        .bg-dark { background-color: #343a40 !important; color: white; }
+
+        .text-white { color: white !important; }
+        .text-muted { color: #6c757d !important; }
+        .text-danger { color: #dc3545 !important; }
+        .text-purple { color: #6f42c1 !important; }
+
+        .rounded { border-radius: 0.375rem !important; }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: 
+                /* Tech circuit pattern */
+                radial-gradient(circle at 20% 80%, rgba(52, 152, 219, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(155, 89, 182, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(46, 204, 113, 0.1) 0%, transparent 50%),
+                /* Grid pattern */
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                /* Main gradient */
+                linear-gradient(135deg, rgba(44, 62, 80, 0.9) 0%, rgba(52, 152, 219, 0.8) 100%);
+            background-size: 
+                400px 400px,
+                400px 400px,
+                400px 400px,
+                50px 50px,
+                50px 50px,
+                100% 100%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { background-position: 0% 0%, 0% 0%, 0% 0%, 0 0, 0 0, 0% 0%; }
+            50% { background-position: 100% 100%, -100% -100%, 50% 50%, 25px 25px, 25px 25px, 0% 0%; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200px 0; }
+            100% { background-position: calc(200px + 100%) 0; }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(255,255,255,0.5); }
+            100% { box-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 30px rgba(255,255,255,0.6); }
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        @keyframes flip {
+            0% { transform: perspective(400px) rotateY(0); }
+            100% { transform: perspective(400px) rotateY(360deg); }
+        }
+
+        @keyframes zoomIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            0% { transform: translateX(100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            0% { transform: translateX(-100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeInScale {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes morphing {
+            0% { border-radius: 50%; }
+            25% { border-radius: 0; }
+            50% { border-radius: 50% 0 50% 0; }
+            75% { border-radius: 0 50% 0 50%; }
+            100% { border-radius: 50%; }
+        }
+
+        @keyframes neon {
+            0%, 100% { 
+                box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #0ff, 0 0 20px #0ff;
+            }
+            50% { 
+                box-shadow: 0 0 2px #fff, 0 0 5px #fff, 0 0 8px #0ff, 0 0 12px #0ff;
+            }
+        }
+
+        @keyframes matrix {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes elastic {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.25); }
+            40% { transform: scale(0.75); }
+            50% { transform: scale(1.15); }
+            65% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-6px) rotate(-5deg); }
+            30% { transform: translateX(5px) rotate(3deg); }
+            45% { transform: translateX(-3px) rotate(-3deg); }
+            60% { transform: translateX(2px) rotate(2deg); }
+            75% { transform: translateX(-1px) rotate(-1deg); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes typing {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @keyframes slideUp {
+            0% { transform: translateY(100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            0% { transform: translateY(-100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            0% { transform: translateY(100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes hinge {
+            0% { transform: rotate(0); transform-origin: top left; }
+            20%, 60% { transform: rotate(80deg); transform-origin: top left; }
+            40% { transform: rotate(60deg); transform-origin: top left; }
+            80% { transform: rotate(60deg) translateY(0); transform-origin: top left; }
+            100% { transform: translateY(700px); }
+        }
+
+        @keyframes jackInTheBox {
+            0% { opacity: 0; transform: scale(0.1) rotate(30deg); transform-origin: center bottom; }
+            50% { transform: rotate(-10deg); }
+            70% { transform: rotate(3deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes rollIn {
+            0% { opacity: 0; transform: translateX(-100%) rotate(-120deg); }
+            100% { opacity: 1; transform: translateX(0) rotate(0deg); }
+        }
+
+        @keyframes rollOut {
+            0% { opacity: 1; transform: translateX(0) rotate(0deg); }
+            100% { opacity: 0; transform: translateX(100%) rotate(120deg); }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                /* Floating code symbols */
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ctext x='10' y='20' font-family='monospace' font-size='12'%3E&lt;/&gt;%3C/text%3E%3Ctext x='10' y='40' font-family='monospace' font-size='10'%3E{ }%3C/text%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='40' cy='40' r='2'/%3E%3Ccircle cx='20' cy='20' r='1'/%3E%3Ccircle cx='60' cy='60' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-size: 120px 120px, 160px 160px;
+            animation: float 30s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) translateX(0px); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(0px) translateX(-10px); }
+            75% { transform: translateY(20px) translateX(5px); }
+            100% { transform: translateY(0px) translateX(0px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--text-light);
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.25rem;
+        }
+
+        .navbar-nav {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            margin-left: auto;
+        }
+
+        .nav-item {
+            margin-left: 1rem;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+        }
+
+        .navbar-toggler {
+            display: none;
+            background: none;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 80px 0;
+            min-height: 100vh;
+        }
+
+        .section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .demo-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .demo-card:nth-child(odd) {
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        .card-image {
+            height: 200px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image svg {
+            width: 120px;
+            height: 120px;
+            z-index: 2;
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        /* Interactive Elements */
+        .btn-demo {
+            background: linear-gradient(45deg, var(--secondary-color), #2980b9);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-demo:hover {
+            background: linear-gradient(45deg, #2980b9, var(--secondary-color));
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        .btn-demo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-demo:hover::before {
+            left: 100%;
+        }
+
+        /* Interactive Demos */
+        .html-demo {
+            background: #fff;
+            border: 2px solid #e74c3c;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .css-demo {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .css-demo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Todo App Styles */
+        .todo-app {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+        }
+
+        .todo-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid #f1f3f4;
+            transition: all 0.2s ease;
+        }
+
+        .todo-item:last-child {
+            border-bottom: none;
+        }
+
+        .todo-item:hover {
+            background: #f8f9fa;
+        }
+
+        .todo-item.completed {
+            background: #e8f5e8;
+            opacity: 0.7;
+        }
+
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+            color: #6c757d;
+        }
+
+        .todo-checkbox {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+
+        .todo-text {
+            flex: 1;
+            margin-right: 10px;
+            word-break: break-word;
+        }
+
+        .todo-delete {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .todo-delete:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        .todo-stats {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+        }
+
+        .todo-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        /* Tic-Tac-Toe Styles */
+        .tictactoe-cell {
+            aspect-ratio: 1;
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tictactoe-cell:hover {
+            background: #e9ecef;
+            transform: scale(1.05);
+        }
+
+        .tictactoe-cell.x {
+            color: var(--accent-color);
+        }
+
+        .tictactoe-cell.o {
+            color: var(--secondary-color);
+        }
+
+        .tictactoe-cell.winner {
+            background: var(--success-color);
+            color: white;
+            animation: pulse 1s infinite;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* Icons (using Unicode symbols instead of Font Awesome) */
+        .icon {
+            display: inline-block;
+            font-style: normal;
+            font-size: 1.2em;
+        }
+
+        .icon-code::before { content: "💻"; }
+        .icon-html::before { content: "🌐"; }
+        .icon-css::before { content: "🎨"; }
+        .icon-bootstrap::before { content: "📱"; }
+        .icon-js::before { content: "⚡"; }
+        .icon-database::before { content: "🗄"; }
+        .icon-server::before { content: "🖥"; }
+        .icon-plus::before { content: "➕"; }
+        .icon-trash::before { content: "🗑"; }
+        .icon-times::before { content: "❌"; }
+        .icon-check::before { content: "✅"; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .col-lg-6, .col-lg-8, .col-md-4, .col-md-6 {
+                width: 100%;
+            }
+
+            .navbar-nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(44, 62, 80, 0.98);
+                padding: 1rem;
+            }
+
+            .navbar-nav.show {
+                display: flex;
+            }
+
+            .navbar-toggler {
+                display: block;
+            }
+
+            .nav-item {
+                margin: 0.5rem 0;
+            }
+
+            .text-md-end {
+                text-align: center;
+            }
+
+            .todo-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .todo-actions .btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .col-6, .col-4 {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <span class="icon icon-code"></span> Ranjit Acharya Portfolio
+            </a>
+            <button class="navbar-toggler" onclick="toggleNav()">
+                ☰
+            </button>
+            <ul class="navbar-nav" id="navbarNav">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#fullstack">Full Stack</a></li>
+                <li class="nav-item"><a class="nav-link" href="#html">HTML</a></li>
+                <li class="nav-item"><a class="nav-link" href="#css">CSS</a></li>
+                <li class="nav-item"><a class="nav-link" href="#bootstrap">Bootstrap</a></li>
+                <li class="nav-item"><a class="nav-link" href="#javascript">JavaScript</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>CET138 Full Stack Development</h1>
+            <p>A comprehensive portfolio showcasing modern web development skills</p>
+            <a href="#fullstack" class="btn-demo">Explore Portfolio</a>
+        </div>
+    </section>
+
+    <!-- Full Stack Development Section -->
+    <section id="fullstack" class="section">
+        <div class="container">
+            <h2 class="section-title">What is Full Stack Development?</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="demo-card">
+                        <div class="card-image">
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Frontend Layer -->
+                                <rect x="20" y="40" width="160" height="30" rx="5" fill="rgba(255,255,255,0.9)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                                <text x="100" y="58" text-anchor="middle" fill="#2c3e50" font-size="12" font-weight="bold">Frontend (HTML/CSS/JS)</text>
+                                
+                                <!-- API Layer -->
+                                <rect x="30" y="90" width="140" height="25" rx="5" fill="rgba(255,255,255,0.8)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                                <text x="100" y="105" text-anchor="middle" fill="#2c3e50" font-size="10" font-weight="bold">API Layer</text>
+                                
+                                <!-- Backend Layer -->
+                                <rect x="40" y="130" width="120" height="25" rx="5" fill="rgba(255,255,255,0.7)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                                <text x="100" y="145" text-anchor="middle" fill="#2c3e50" font-size="10" font-weight="bold">Backend Logic</text>
+                                
+                                <!-- Database Layer -->
+                                <rect x="50" y="170" width="100" height="20" rx="5" fill="rgba(255,255,255,0.6)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                                <text x="100" y="182" text-anchor="middle" fill="#2c3e50" font-size="9" font-weight="bold">Database</text>
+                                
+                                <!-- Connecting lines -->
+                                <line x1="100" y1="70" x2="100" y2="90" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+                                <line x1="100" y1="115" x2="100" y2="130" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+                                <line x1="100" y1="155" x2="100" y2="170" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="card-content">
+                            <h4>Full Stack Development - Complete Web Application Development</h4>
+                            <p><strong>Full Stack Development</strong> is the practice of developing both the frontend (client-side) and backend (server-side) portions of web applications. A full stack developer possesses the skills to handle every aspect of web development, from user interface design to server management.</p>
+                            
+                            <h5 class="mt-4">🔧 Core Components:</h5>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <h6>🌐 Frontend Development</h6>
+                                    <ul>
+                                        <li><strong>HTML5:</strong> Semantic markup, accessibility, SEO optimization</li>
+                                        <li><strong>CSS3:</strong> Styling, animations, responsive design, preprocessors (Sass/Less)</li>
+                                        <li><strong>JavaScript:</strong> ES6+, DOM manipulation, frameworks (React, Vue, Angular)</li>
+                                        <li><strong>UI/UX:</strong> User interface design, user experience optimization</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>🖥️ Backend Development</h6>
+                                    <ul>
+                                        <li><strong>Server Languages:</strong> Node.js, Python, PHP, Java, C#</li>
+                                        <li><strong>Databases:</strong> MySQL, PostgreSQL, MongoDB, Redis</li>
+                                        <li><strong>APIs:</strong> RESTful APIs, GraphQL, microservices</li>
+                                        <li><strong>Security:</strong> Authentication, authorization, data encryption</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h5 class="mt-4">🚀 Additional Skills:</h5>
+                            <div class="row mt-3">
+                                <div class="col-md-4 text-center">
+                                    <span class="icon" style="font-size: 3rem;">🌐</span>
+                                    <h6 class="mt-2">Frontend</h6>
+                                    <small>HTML, CSS, JavaScript, React, Vue</small>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <span class="icon" style="font-size: 3rem;">🖥</span>
+                                    <h6 class="mt-2">Backend</h6>
+                                    <small>Node.js, Python, PHP, Databases</small>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <span class="icon" style="font-size: 3rem;">⚙️</span>
+                                    <h6 class="mt-2">DevOps</h6>
+                                    <small>Git, Docker, AWS, CI/CD</small>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 p-3 bg-light rounded">
+                                <h6>💡 Why Full Stack Development?</h6>
+                                <ul>
+                                    <li><strong>Versatility:</strong> Can work on any part of the application</li>
+                                    <li><strong>Problem Solving:</strong> Understands the complete system architecture</li>
+                                    <li><strong>Career Growth:</strong> High demand in the job market</li>
+                                    <li><strong>Project Management:</strong> Can lead entire development teams</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HTML Section -->
+    <section id="html" class="section">
+        <div class="container">
+            <h2 class="section-title">HTML - HyperText Markup Language</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-image">
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <!-- HTML Document Structure -->
+                                <rect x="30" y="20" width="140" height="160" rx="8" fill="rgba(255,255,255,0.9)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                                
+                                <!-- HTML5 Logo -->
+                                <polygon points="60,40 60,60 140,60 140,40" fill="#e34f26"/>
+                                <text x="100" y="53" text-anchor="middle" fill="white" font-size="12" font-weight="bold">HTML5</text>
+                                
+                                <!-- Document structure -->
+                                <rect x="40" y="75" width="120" height="8" rx="2" fill="rgba(52, 73, 94, 0.7)"/>
+                                <text x="45" y="85" fill="#2c3e50" font-size="8">&lt;head&gt;</text>
+                                
+                                <rect x="50" y="90" width="100" height="6" rx="1" fill="rgba(52, 152, 219, 0.6)"/>
+                                <text x="55" y="98" fill="#2c3e50" font-size="7">&lt;title&gt;</text>
+                                
+                                <rect x="40" y="105" width="120" height="8" rx="2" fill="rgba(52, 73, 94, 0.7)"/>
+                                <text x="45" y="115" fill="#2c3e50" font-size="8">&lt;body&gt;</text>
+                                
+                                <rect x="50" y="120" width="100" height="6" rx="1" fill="rgba(46, 204, 113, 0.6)"/>
+                                <text x="55" y="128" fill="#2c3e50" font-size="7">&lt;header&gt;</text>
+                                
+                                <rect x="50" y="135" width="100" height="6" rx="1" fill="rgba(155, 89, 182, 0.6)"/>
+                                <text x="55" y="143" fill="#2c3e50" font-size="7">&lt;main&gt;</text>
+                                
+                                <rect x="50" y="150" width="100" height="6" rx="1" fill="rgba(243, 156, 18, 0.6)"/>
+                                <text x="55" y="158" fill="#2c3e50" font-size="7">&lt;footer&gt;</text>
+                            </svg>
+                        </div>
+                        <div class="card-content">
+                            <h4>HTML5 - HyperText Markup Language</h4>
+                            <p><strong>HTML5</strong> is the latest version of the HyperText Markup Language, the standard markup language for creating web pages and web applications. It provides the structural foundation for all web content.</p>
+                            
+                            <h5 class="mt-3">🎯 Key Features:</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>📝 Semantic Elements</h6>
+                                    <ul>
+                                        <li><code>&lt;header&gt;</code> - Page header section</li>
+                                        <li><code>&lt;nav&gt;</code> - Navigation menu</li>
+                                        <li><code>&lt;main&gt;</code> - Main content area</li>
+                                        <li><code>&lt;section&gt;</code> - Content sections</li>
+                                        <li><code>&lt;article&gt;</code> - Independent content</li>
+                                        <li><code>&lt;footer&gt;</code> - Page footer</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>🔧 Form Enhancements</h6>
+                                    <ul>
+                                        <li><code>type="email"</code> - Email validation</li>
+                                        <li><code>type="number"</code> - Numeric input</li>
+                                        <li><code>type="date"</code> - Date picker</li>
+                                        <li><code>required</code> - Required fields</li>
+                                        <li><code>pattern</code> - Custom validation</li>
+                                        <li><code>placeholder</code> - Input hints</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h5 class="mt-3">♿ Accessibility Features:</h5>
+                            <ul>
+                                <li><strong>ARIA Labels:</strong> Screen reader support</li>
+                                <li><strong>Alt Text:</strong> Image descriptions</li>
+                                <li><strong>Semantic Structure:</strong> Logical document flow</li>
+                                <li><strong>Keyboard Navigation:</strong> Tab order and focus</li>
+                            </ul>
+
+                            <h5 class="mt-3">🚀 Modern HTML5 APIs:</h5>
+                            <ul>
+                                <li><strong>Canvas:</strong> 2D graphics and animations</li>
+                                <li><strong>Web Storage:</strong> LocalStorage and SessionStorage</li>
+                                <li><strong>Geolocation:</strong> Location-based services</li>
+                                <li><strong>Web Workers:</strong> Background processing</li>
+                                <li><strong>WebSockets:</strong> Real-time communication</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-content">
+                            <h4>Interactive HTML Demo</h4>
+                            <div class="html-demo">
+                                <h5>Sample HTML Structure</h5>
+                                <form id="htmlForm">
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Name:</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email:</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="message" class="form-label">Message:</label>
+                                        <textarea class="form-control" id="message" rows="3"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn-demo">Submit Form</button>
+                                </form>
+                                <div id="htmlResult" class="mt-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CSS Section -->
+    <section id="css" class="section">
+        <div class="container">
+            <h2 class="section-title">CSS - Cascading Style Sheets</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-image">
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <!-- CSS Stylesheet -->
+                                <rect x="20" y="30" width="160" height="140" rx="8" fill="rgba(255,255,255,0.9)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                                
+                                <!-- CSS3 Logo -->
+                                <polygon points="50,40 50,60 150,60 150,40" fill="#1572b6"/>
+                                <text x="100" y="53" text-anchor="middle" fill="white" font-size="12" font-weight="bold">CSS3</text>
+                                
+                                <!-- CSS Rules -->
+                                <text x="30" y="80" fill="#2c3e50" font-size="10" font-weight="bold">.container {</text>
+                                <text x="40" y="95" fill="#e74c3c" font-size="8">width: 100%;</text>
+                                <text x="40" y="105" fill="#e74c3c" font-size="8">margin: 0 auto;</text>
+                                <text x="30" y="115" fill="#2c3e50" font-size="10" font-weight="bold">}</text>
+                                
+                                <text x="30" y="135" fill="#2c3e50" font-size="10" font-weight="bold">.button {</text>
+                                <text x="40" y="150" fill="#e74c3c" font-size="8">background: #3498db;</text>
+                                <text x="40" y="160" fill="#e74c3c" font-size="8">border-radius: 5px;</text>
+                                <text x="30" y="170" fill="#2c3e50" font-size="10" font-weight="bold">}</text>
+                            </svg>
+                        </div>
+                        <div class="card-content">
+                            <h4>CSS3 - Cascading Style Sheets</h4>
+                            <p><strong>CSS3</strong> is the latest version of Cascading Style Sheets, providing powerful styling capabilities for modern web design. It enables responsive layouts, animations, and sophisticated visual effects.</p>
+                            
+                            <h5 class="mt-3">🎨 Layout Systems:</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>📐 Flexbox</h6>
+                                    <ul>
+                                        <li><code>display: flex</code> - Flexible container</li>
+                                        <li><code>justify-content</code> - Horizontal alignment</li>
+                                        <li><code>align-items</code> - Vertical alignment</li>
+                                        <li><code>flex-direction</code> - Direction of items</li>
+                                        <li><code>flex-wrap</code> - Wrapping behavior</li>
+                                        <li><code>flex-grow/shrink</code> - Item sizing</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>🔲 CSS Grid</h6>
+                                    <ul>
+                                        <li><code>display: grid</code> - Grid container</li>
+                                        <li><code>grid-template-columns</code> - Column definition</li>
+                                        <li><code>grid-template-rows</code> - Row definition</li>
+                                        <li><code>grid-gap</code> - Gap between items</li>
+                                        <li><code>grid-area</code> - Item placement</li>
+                                        <li><code>grid-template-areas</code> - Layout templates</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h5 class="mt-3">✨ Advanced Features:</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>🎭 Animations & Transitions</h6>
+                                    <ul>
+                                        <li><code>@keyframes</code> - Custom animations</li>
+                                        <li><code>transition</code> - Smooth state changes</li>
+                                        <li><code>transform</code> - 2D/3D transformations</li>
+                                        <li><code>animation</code> - Complex animations</li>
+                                        <li><code>filter</code> - Visual effects</li>
+                                        <li><code>backdrop-filter</code> - Background blur</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>🎨 Visual Effects</h6>
+                                    <ul>
+                                        <li><code>box-shadow</code> - Drop shadows</li>
+                                        <li><code>border-radius</code> - Rounded corners</li>
+                                        <li><code>gradient</code> - Color gradients</li>
+                                        <li><code>clip-path</code> - Custom shapes</li>
+                                        <li><code>mask</code> - Image masking</li>
+                                        <li><code>blend-mode</code> - Color blending</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h5 class="mt-3">📱 Responsive Design:</h5>
+                            <ul>
+                                <li><strong>Media Queries:</strong> Device-specific styling</li>
+                                <li><strong>Viewport Units:</strong> vw, vh, vmin, vmax</li>
+                                <li><strong>Container Queries:</strong> Component-based responsiveness</li>
+                                <li><strong>Mobile-First:</strong> Progressive enhancement</li>
+                            </ul>
+
+                            <h5 class="mt-3">🔧 Modern CSS Features:</h5>
+                            <ul>
+                                <li><strong>CSS Variables:</strong> Custom properties for theming</li>
+                                <li><strong>CSS Modules:</strong> Scoped styling</li>
+                                <li><strong>CSS-in-JS:</strong> JavaScript-based styling</li>
+                                <li><strong>Logical Properties:</strong> Direction-aware layouts</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-content">
+                            <h4>CSS Animation Playground</h4>
+                            
+                            <!-- Enhanced Animation Demo -->
+                            <div class="css-demo" id="cssDemo" style="position: relative; overflow: hidden;">
+                                <h5>Interactive CSS Effects</h5>
+                                <p>Hover and click to see various CSS animations and effects!</p>
+                                <div class="mt-3">
+                                    <button class="btn btn-light" onclick="changeColors()">Change Colors</button>
+                                    <button class="btn btn-light" onclick="toggleAnimation()">Toggle Animation</button>
+                                </div>
+                                
+                                <!-- Floating Elements -->
+                                <div class="floating-element" style="position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; background: rgba(255,255,255,0.3); border-radius: 50%; animation: float 3s ease-in-out infinite;"></div>
+                                <div class="floating-element" style="position: absolute; bottom: 10px; left: 10px; width: 15px; height: 15px; background: rgba(255,255,255,0.2); border-radius: 50%; animation: float 4s ease-in-out infinite reverse;"></div>
+                            </div>
+
+                            <!-- Advanced CSS Effects Grid -->
+                            <div class="row mt-3">
+                                <div class="col-3">
+                                    <div class="css-effect-demo" style="width: 60px; height: 60px; background: linear-gradient(45deg, #ff6b6b, #4ecdc4); border-radius: 10px; margin: 0 auto; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='rotate(180deg) scale(1.2)'" onmouseout="this.style.transform='rotate(0deg) scale(1)'">
+                                        <div style="text-align: center; line-height: 60px; color: white; font-weight: bold;">🎨</div>
+                                    </div>
+                                    <small class="text-center d-block mt-1">Rotate</small>
+                                </div>
+                                <div class="col-3">
+                                    <div class="css-effect-demo" style="width: 60px; height: 60px; background: linear-gradient(45deg, #a8edea, #fed6e3); border-radius: 50%; margin: 0 auto; cursor: pointer; animation: pulse 2s infinite;" onclick="this.style.animation='bounce 0.5s'">
+                                        <div style="text-align: center; line-height: 60px; font-weight: bold;">💫</div>
+                                    </div>
+                                    <small class="text-center d-block mt-1">Pulse</small>
+                                </div>
+                                <div class="col-3">
+                                    <div class="css-effect-demo" style="width: 60px; height: 60px; background: linear-gradient(45deg, #667eea, #764ba2); border-radius: 5px; margin: 0 auto; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='skew(10deg, 10deg)'" onmouseout="this.style.transform='skew(0deg, 0deg)'">
+                                        <div style="text-align: center; line-height: 60px; color: white; font-weight: bold;">🎭</div>
+                                    </div>
+                                    <small class="text-center d-block mt-1">Skew</small>
+                                </div>
+                                <div class="col-3">
+                                    <div class="css-effect-demo" style="width: 60px; height: 60px; background: linear-gradient(45deg, #f093fb, #f5576c); border-radius: 50%; margin: 0 auto; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-10px) scale(1.1)'" onmouseout="this.style.transform='translateY(0) scale(1)'">
+                                        <div style="text-align: center; line-height: 60px; color: white; font-weight: bold;">🚀</div>
+                                    </div>
+                                    <small class="text-center d-block mt-1">Float</small>
+                                </div>
+                            </div>
+
+                            <!-- More Advanced Effects -->
+                            <div class="row mt-3">
+                                <div class="col-3">
+                                    <div class="css-effect-demo" style="width: 60px; height: 60px; background: linear-gradient(45deg, #4facfe, #00f2fe); border-radius: 15px; margin: 0 auto; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;" onmouseover="this.style.transform='perspective(1000px) rotateX(45deg)'" onmouseout="this.style.transform='perspective(1000px) rotateX(0deg)'">
+                                        <div style="text-align: center; line-height: 60px; color: white; font-weight: bold;">🎯</div>
+                                    </div>
+                                    <small class="text-center d-block mt-1">3D Rotate</small>
+                                </div>
+                                <div class="col-3">
+                                    <div class="css-effect-demo" style="width: 60px; height: 60px; background: linear-gradient(45deg, #fa709a, #fee140); border-radius: 50%; margin: 0 auto; cursor: pointer; animation: glow 2s ease-in-out infinite alternate;" onclick="this.style.filter='blur(2px)'">
+                                        <div style="text-align: center; line-height: 60px; color: white; font-weight: bold;">✨</div>
+                                    </div>
+                                    <small class="text-center d-block mt-1">Glow</small>
+                                </div>
+                                <div class="col-3">
+                                    <div class="css-effect-demo" style="width: 60px; height: 60px; background: linear-gradient(45deg, #a8edea, #fed6e3); border-radius: 5px; margin: 0 auto; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.2) rotate(45deg)'" onmouseout="this.style.transform='scale(1) rotate(0deg)'">
+                                        <div style="text-align: center; line-height: 60px; font-weight: bold;">🌀</div>
+                                    </div>
+                                    <small class="text-center d-block mt-1">Scale Rotate</small>
+                                </div>
+                                <div class="col-3">
+                                    <div class="css-effect-demo" style="width: 60px; height: 60px; background: linear-gradient(45deg, #ffecd2, #fcb69f); border-radius: 10px; margin: 0 auto; cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.transform='translateX(10px) translateY(-5px)'" onmouseout="this.style.transform='translateX(0) translateY(0)'">
+                                        <div style="text-align: center; line-height: 60px; font-weight: bold;">🎪</div>
+                                    </div>
+                                    <small class="text-center d-block mt-1">Move</small>
+                                </div>
+                            </div>
+
+                            <!-- Interactive CSS Effects -->
+                            <div class="row mt-3">
+                                <div class="col-6">
+                                    <div class="css-effect-demo" style="width: 100%; height: 80px; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); border-radius: 10px; margin: 0 auto; cursor: pointer; transition: all 0.5s ease; position: relative; overflow: hidden;" onmouseover="this.style.background='linear-gradient(90deg, #f093fb 0%, #f5576c 100%)'" onmouseout="this.style.background='linear-gradient(90deg, #667eea 0%, #764ba2 100%)'">
+                                        <div style="text-align: center; line-height: 80px; color: white; font-weight: bold; font-size: 1.2rem;">Gradient Shift</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="css-effect-demo" style="width: 100%; height: 80px; background: linear-gradient(45deg, #ff6b6b, #4ecdc4); border-radius: 10px; margin: 0 auto; cursor: pointer; transition: all 0.3s ease; position: relative;" onmouseover="this.style.boxShadow='0 10px 30px rgba(0,0,0,0.3)'" onmouseout="this.style.boxShadow='0 5px 15px rgba(0,0,0,0.2)'">
+                                        <div style="text-align: center; line-height: 80px; color: white; font-weight: bold; font-size: 1.2rem;">Shadow Effect</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Advanced Animation Controls -->
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <h6>Animation Controls</h6>
+                                    <div class="d-flex gap-2 flex-wrap">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="toggleAllAnimations()">Toggle All</button>
+                                        <button class="btn btn-sm btn-outline-success" onclick="changeAnimationSpeed('fast')">Fast</button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="changeAnimationSpeed('normal')">Normal</button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="changeAnimationSpeed('slow')">Slow</button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="addRandomEffect()">Random Effect</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Special Effects Showcase -->
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <h6>Special Effects Showcase</h6>
+                                    <div class="d-flex gap-2 flex-wrap">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="addGlowEffect(this)">Glow</button>
+                                        <button class="btn btn-sm btn-outline-success" onclick="addRainbowEffect(this)">Rainbow</button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="addMorphingEffect(this)">Morph</button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="addNeonEffect(this)">Neon</button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="addElasticEffect(this)">Elastic</button>
+                                        <button class="btn btn-sm btn-outline-dark" onclick="addWobbleEffect(this)">Wobble</button>
+                                        <button class="btn btn-sm btn-outline-secondary" onclick="addHeartbeatEffect(this)">Heartbeat</button>
+                                        <button class="btn btn-sm btn-outline-light" onclick="addSpinEffect(this)">Spin</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Advanced Animation Effects -->
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <h6>Advanced Animation Effects</h6>
+                                    <div class="d-flex gap-2 flex-wrap">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="addBounceInEffect(this)">Bounce In</button>
+                                        <button class="btn btn-sm btn-outline-success" onclick="addFlipEffect(this)">Flip</button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="addMatrixEffect(this)">Matrix</button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="addJackInTheBoxEffect(this)">Jack in Box</button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="addRollInEffect(this)">Roll In</button>
+                                        <button class="btn btn-sm btn-outline-dark" onclick="addHingeEffect(this)">Hinge</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive CSS Elements -->
+                            <div class="row mt-3">
+                                <div class="col-6">
+                                    <div class="css-effect-demo" style="width: 100%; height: 100px; background: linear-gradient(45deg, #ff6b6b, #4ecdc4); border-radius: 15px; margin: 0 auto; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" onclick="addRainbowEffect(this)">
+                                        <div style="text-align: center; line-height: 100px; color: white; font-weight: bold; font-size: 1.2rem;">Click for Rainbow Effect</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="css-effect-demo" style="width: 100%; height: 100px; background: linear-gradient(45deg, #667eea, #764ba2); border-radius: 15px; margin: 0 auto; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" onclick="addNeonEffect(this)">
+                                        <div style="text-align: center; line-height: 100px; color: white; font-weight: bold; font-size: 1.2rem;">Click for Neon Effect</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CSS Transform Playground -->
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <h6>CSS Transform Playground</h6>
+                                    <div class="css-effect-demo" style="width: 100%; height: 120px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; margin: 0 auto; cursor: pointer; transition: all 0.5s ease; position: relative; overflow: hidden;" id="transformPlayground">
+                                        <div style="text-align: center; line-height: 120px; color: white; font-weight: bold; font-size: 1.5rem;">Transform Playground - Hover & Click</div>
+                                    </div>
+                                    <div class="d-flex gap-2 flex-wrap mt-2">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="applyTransform('rotate(45deg)')">Rotate 45°</button>
+                                        <button class="btn btn-sm btn-outline-success" onclick="applyTransform('scale(1.2)')">Scale 1.2x</button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="applyTransform('skew(20deg, 10deg)')">Skew</button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="applyTransform('translateX(50px)')">Move Right</button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="applyTransform('perspective(1000px) rotateY(45deg)')">3D Rotate</button>
+                                        <button class="btn btn-sm btn-outline-dark" onclick="resetTransform()">Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CSS Filter Effects -->
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <h6>CSS Filter Effects</h6>
+                                    <div class="css-effect-demo" style="width: 100%; height: 100px; background: linear-gradient(45deg, #ff6b6b, #4ecdc4); border-radius: 15px; margin: 0 auto; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;" id="filterPlayground">
+                                        <div style="text-align: center; line-height: 100px; color: white; font-weight: bold; font-size: 1.2rem;">Filter Effects Playground</div>
+                                    </div>
+                                    <div class="d-flex gap-2 flex-wrap mt-2">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="applyFilter('blur(2px)')">Blur</button>
+                                        <button class="btn btn-sm btn-outline-success" onclick="applyFilter('brightness(1.5)')">Brightness</button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="applyFilter('contrast(2)')">Contrast</button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="applyFilter('grayscale(1)')">Grayscale</button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="applyFilter('hue-rotate(90deg)')">Hue Rotate</button>
+                                        <button class="btn btn-sm btn-outline-dark" onclick="applyFilter('invert(1)')">Invert</button>
+                                        <button class="btn btn-sm btn-outline-secondary" onclick="applyFilter('sepia(1)')">Sepia</button>
+                                        <button class="btn btn-sm btn-outline-light" onclick="resetFilter()">Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CSS Clip Path Effects -->
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <h6>CSS Clip Path Effects</h6>
+                                    <div class="css-effect-demo" style="width: 100%; height: 100px; background: linear-gradient(45deg, #667eea, #764ba2); border-radius: 15px; margin: 0 auto; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;" id="clipPathPlayground">
+                                        <div style="text-align: center; line-height: 100px; color: white; font-weight: bold; font-size: 1.2rem;">Clip Path Effects</div>
+                                    </div>
+                                    <div class="d-flex gap-2 flex-wrap mt-2">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="applyClipPath('polygon(50% 0%, 0% 100%, 100% 100%)')">Triangle</button>
+                                        <button class="btn btn-sm btn-outline-success" onclick="applyClipPath('polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)')">Diamond</button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="applyClipPath('polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%)')">Octagon</button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="applyClipPath('circle(50% at 50% 50%)')">Circle</button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="applyClipPath('ellipse(25% 40% at 50% 50%)')">Ellipse</button>
+                                        <button class="btn btn-sm btn-outline-dark" onclick="resetClipPath()">Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CSS Blend Modes -->
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <h6>CSS Blend Modes</h6>
+                                    <div style="position: relative; width: 100%; height: 100px; border-radius: 15px; overflow: hidden;" id="blendModePlayground">
+                                        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(45deg, #ff6b6b, #4ecdc4);"></div>
+                                        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(45deg, #667eea, #764ba2); mix-blend-mode: multiply;" id="blendLayer"></div>
+                                        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Blend Modes</div>
+                                    </div>
+                                    <div class="d-flex gap-2 flex-wrap mt-2">
+                                        <button class="btn btn-sm btn-outline-primary" onclick="applyBlendMode('multiply')">Multiply</button>
+                                        <button class="btn btn-sm btn-outline-success" onclick="applyBlendMode('screen')">Screen</button>
+                                        <button class="btn btn-sm btn-outline-warning" onclick="applyBlendMode('overlay')">Overlay</button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="applyBlendMode('difference')">Difference</button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="applyBlendMode('hue')">Hue</button>
+                                        <button class="btn btn-sm btn-outline-dark" onclick="applyBlendMode('saturation')">Saturation</button>
+                                        <button class="btn btn-sm btn-outline-secondary" onclick="applyBlendMode('color')">Color</button>
+                                        <button class="btn btn-sm btn-outline-light" onclick="applyBlendMode('luminosity')">Luminosity</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <small><strong>CSS Features:</strong> Gradients, transforms, transitions, hover effects, keyframe animations, and dynamic styling.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Section -->
+    <section id="bootstrap" class="section">
+        <div class="container">
+            <h2 class="section-title">Bootstrap Framework</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-image">
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Bootstrap Grid System -->
+                                <rect x="20" y="30" width="160" height="140" rx="8" fill="rgba(255,255,255,0.9)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                                
+                                <!-- Bootstrap Logo -->
+                                <rect x="70" y="40" width="60" height="25" rx="5" fill="#7952b3"/>
+                                <text x="100" y="55" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Bootstrap</text>
+                                
+                                <!-- Grid System Visualization -->
+                                <text x="30" y="85" fill="#2c3e50" font-size="9" font-weight="bold">12-Column Grid System</text>
+                                
+                                <!-- Full width row -->
+                                <rect x="30" y="95" width="140" height="15" rx="2" fill="rgba(121, 82, 179, 0.3)" stroke="rgba(121, 82, 179, 0.6)" stroke-width="1"/>
+                                <text x="100" y="105" text-anchor="middle" fill="#2c3e50" font-size="8">col-12</text>
+                                
+                                <!-- Half width columns -->
+                                <rect x="30" y="115" width="68" height="15" rx="2" fill="rgba(52, 152, 219, 0.3)" stroke="rgba(52, 152, 219, 0.6)" stroke-width="1"/>
+                                <text x="64" y="125" text-anchor="middle" fill="#2c3e50" font-size="8">col-6</text>
+                                
+                                <rect x="102" y="115" width="68" height="15" rx="2" fill="rgba(52, 152, 219, 0.3)" stroke="rgba(52, 152, 219, 0.6)" stroke-width="1"/>
+                                <text x="136" y="125" text-anchor="middle" fill="#2c3e50" font-size="8">col-6</text>
+                                
+                                <!-- Third width columns -->
+                                <rect x="30" y="135" width="44" height="15" rx="2" fill="rgba(46, 204, 113, 0.3)" stroke="rgba(46, 204, 113, 0.6)" stroke-width="1"/>
+                                <text x="52" y="145" text-anchor="middle" fill="#2c3e50" font-size="7">col-4</text>
+                                
+                                <rect x="78" y="135" width="44" height="15" rx="2" fill="rgba(46, 204, 113, 0.3)" stroke="rgba(46, 204, 113, 0.6)" stroke-width="1"/>
+                                <text x="100" y="145" text-anchor="middle" fill="#2c3e50" font-size="7">col-4</text>
+                                
+                                <rect x="126" y="135" width="44" height="15" rx="2" fill="rgba(46, 204, 113, 0.3)" stroke="rgba(46, 204, 113, 0.6)" stroke-width="1"/>
+                                <text x="148" y="145" text-anchor="middle" fill="#2c3e50" font-size="7">col-4</text>
+                            </svg>
+                        </div>
+                        <div class="card-content">
+                            <h4>Bootstrap 5 - Modern CSS Framework</h4>
+                            <p><strong>Bootstrap</strong> is a free, open-source CSS framework directed at responsive, mobile-first front-end web development. It contains CSS and JavaScript-based design templates for typography, forms, buttons, navigation, and other interface components.</p>
+                            
+                            <h5 class="mt-3">🎯 Core Features:</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>📱 Responsive Grid System</h6>
+                                    <ul>
+                                        <li><code>.container</code> - Responsive container</li>
+                                        <li><code>.row</code> - Horizontal groups of columns</li>
+                                        <li><code>.col-*</code> - Column classes</li>
+                                        <li><code>.col-sm-*</code> - Small breakpoint</li>
+                                        <li><code>.col-md-*</code> - Medium breakpoint</li>
+                                        <li><code>.col-lg-*</code> - Large breakpoint</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>🎨 Component Library</h6>
+                                    <ul>
+                                        <li><strong>Navigation:</strong> Navbar, breadcrumbs, pagination</li>
+                                        <li><strong>Forms:</strong> Input groups, validation, custom controls</li>
+                                        <li><strong>Buttons:</strong> Button groups, dropdowns, badges</li>
+                                        <li><strong>Cards:</strong> Content containers with headers</li>
+                                        <li><strong>Modals:</strong> Dialog boxes and popups</li>
+                                        <li><strong>Alerts:</strong> Contextual feedback messages</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h5 class="mt-3">🔧 Utility Classes:</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>📐 Spacing Utilities</h6>
+                                    <ul>
+                                        <li><code>.m-*</code> - Margin utilities</li>
+                                        <li><code>.p-*</code> - Padding utilities</li>
+                                        <li><code>.mt-*, .mb-*</code> - Top/bottom margins</li>
+                                        <li><code>.ms-*, .me-*</code> - Start/end margins</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>🎨 Display & Flexbox</h6>
+                                    <ul>
+                                        <li><code>.d-flex</code> - Display flex</li>
+                                        <li><code>.justify-content-*</code> - Horizontal alignment</li>
+                                        <li><code>.align-items-*</code> - Vertical alignment</li>
+                                        <li><code>.flex-wrap</code> - Flex wrapping</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h5 class="mt-3">🚀 Advanced Features:</h5>
+                            <ul>
+                                <li><strong>CSS Variables:</strong> Customizable design tokens</li>
+                                <li><strong>JavaScript Components:</strong> Interactive elements</li>
+                                <li><strong>Accessibility:</strong> ARIA support and keyboard navigation</li>
+                                <li><strong>Browser Support:</strong> Modern browsers and IE11+</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-content">
+                            <h4>Bootstrap Components Demo</h4>
+                            
+                            <!-- Bootstrap Grid System -->
+                            <h6>Responsive Grid System</h6>
+                            <div class="row g-2 mb-3">
+                                <div class="col-12">
+                                    <div class="p-3 bg-primary text-white text-center rounded">12 Columns</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-3 bg-success text-white text-center rounded">6 Columns</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-3 bg-warning text-white text-center rounded">6 Columns</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-3 bg-info text-white text-center rounded">4 Col</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-3 bg-secondary text-white text-center rounded">4 Col</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="p-3 bg-dark text-white text-center rounded">4 Col</div>
+                                </div>
+                            </div>
+
+                            <!-- Bootstrap Alerts -->
+                            <h6>Alert Components</h6>
+                            <div class="alert alert-primary" role="alert">
+                                <strong>Primary Alert:</strong> This is a primary alert with Bootstrap styling.
+                            </div>
+                            <div class="alert alert-success" role="alert">
+                                <strong>Success Alert:</strong> This is a success alert with Bootstrap styling.
+                            </div>
+
+                            <!-- Bootstrap Badges -->
+                            <h6>Badge Components</h6>
+                            <div class="mb-3">
+                                <span class="badge bg-primary me-2">Primary</span>
+                                <span class="badge bg-secondary me-2">Secondary</span>
+                                <span class="badge bg-success me-2">Success</span>
+                                <span class="badge bg-danger me-2">Danger</span>
+                                <span class="badge bg-warning me-2">Warning</span>
+                                <span class="badge bg-info">Info</span>
+                            </div>
+
+                            <!-- Bootstrap Progress Bars -->
+                            <h6>Progress Bars</h6>
+                            <div class="mb-3">
+                                <div class="progress mb-2">
+                                    <div class="progress-bar" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">75%</div>
+                                </div>
+                                <div class="progress mb-2">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">60%</div>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90%</div>
+                                </div>
+                            </div>
+
+                            <!-- Bootstrap Buttons -->
+                            <h6>Button Variations</h6>
+                            <div class="mb-3">
+                                <button class="btn btn-primary btn-sm me-2">Small</button>
+                                <button class="btn btn-success me-2">Normal</button>
+                                <button class="btn btn-warning btn-lg me-2">Large</button>
+                                <button class="btn btn-outline-danger">Outline</button>
+                            </div>
+
+                            <div class="mt-3">
+                                <small><strong>Bootstrap Features:</strong> Responsive grid, components, utilities, and JavaScript plugins.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Section -->
+    <section id="javascript" class="section">
+        <div class="container">
+            <h2 class="section-title">JavaScript - Dynamic Functionality</h2>
+            
+            <!-- Digital Clock and Timer -->
+            <div class="row mb-4">
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-content">
+                            <h4>Digital Clock</h4>
+                            <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 10px; color: white; margin: 1rem 0;">
+                                <div id="digitalClock" style="font-size: 3rem; font-weight: bold; font-family: monospace; animation: pulse 2s infinite;">00:00:00</div>
+                                <div id="dateDisplay" style="font-size: 1.2rem; margin-top: 0.5rem; opacity: 0.9;">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-content">
+                            <h4>Countdown Timer</h4>
+                            <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, #f093fb, #f5576c); border-radius: 10px; color: white; margin: 1rem 0;">
+                                <div id="timerDisplay" style="font-size: 2.5rem; font-weight: bold; font-family: monospace; margin: 1rem 0;">25:00</div>
+                                <div>
+                                    <button class="btn btn-success" onclick="startTimer()">Start</button>
+                                    <button class="btn btn-warning" onclick="pauseTimer()">Pause</button>
+                                    <button class="btn btn-danger" onclick="resetTimer()">Reset</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tic-Tac-Toe and Calculator -->
+            <div class="row mb-4">
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-content">
+                            <h4>Tic-Tac-Toe Game</h4>
+                            <div id="gameStatus" style="text-align: center; margin-bottom: 1rem; font-weight: bold; color: var(--primary-color);">Player X's turn</div>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; max-width: 300px; margin: 0 auto;" id="tictactoe">
+                                <div class="tictactoe-cell" onclick="makeMove(0)" style="aspect-ratio: 1; background: #f8f9fa; border: 2px solid #dee2e6; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease;"></div>
+                                <div class="tictactoe-cell" onclick="makeMove(1)" style="aspect-ratio: 1; background: #f8f9fa; border: 2px solid #dee2e6; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease;"></div>
+                                <div class="tictactoe-cell" onclick="makeMove(2)" style="aspect-ratio: 1; background: #f8f9fa; border: 2px solid #dee2e6; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease;"></div>
+                                <div class="tictactoe-cell" onclick="makeMove(3)" style="aspect-ratio: 1; background: #f8f9fa; border: 2px solid #dee2e6; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease;"></div>
+                                <div class="tictactoe-cell" onclick="makeMove(4)" style="aspect-ratio: 1; background: #f8f9fa; border: 2px solid #dee2e6; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease;"></div>
+                                <div class="tictactoe-cell" onclick="makeMove(5)" style="aspect-ratio: 1; background: #f8f9fa; border: 2px solid #dee2e6; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease;"></div>
+                                <div class="tictactoe-cell" onclick="makeMove(6)" style="aspect-ratio: 1; background: #f8f9fa; border: 2px solid #dee2e6; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease;"></div>
+                                <div class="tictactoe-cell" onclick="makeMove(7)" style="aspect-ratio: 1; background: #f8f9fa; border: 2px solid #dee2e6; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease;"></div>
+                                <div class="tictactoe-cell" onclick="makeMove(8)" style="aspect-ratio: 1; background: #f8f9fa; border: 2px solid #dee2e6; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease;"></div>
+                            </div>
+                            <div style="text-align: center; margin-top: 1rem;">
+                                <button class="btn btn-primary" onclick="resetGame()">New Game</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-content">
+                            <h4>Simple Calculator</h4>
+                            <div style="max-width: 300px; margin: 0 auto;">
+                                <input type="text" id="calcDisplay" style="width: 100%; padding: 0.5rem; margin-bottom: 1rem; text-align: right; font-size: 1.5rem;" readonly value="0">
+                                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;">
+                                    <button class="btn btn-light" onclick="calcClear()">C</button>
+                                    <button class="btn btn-light" onclick="calcDelete()">⌫</button>
+                                    <button class="btn btn-light" onclick="calcOperator('%')">%</button>
+                                    <button class="btn btn-warning" onclick="calcOperator('/')">÷</button>
+                                    
+                                    <button class="btn btn-light" onclick="calcNumber('7')">7</button>
+                                    <button class="btn btn-light" onclick="calcNumber('8')">8</button>
+                                    <button class="btn btn-light" onclick="calcNumber('9')">9</button>
+                                    <button class="btn btn-warning" onclick="calcOperator('*')">×</button>
+                                    
+                                    <button class="btn btn-light" onclick="calcNumber('4')">4</button>
+                                    <button class="btn btn-light" onclick="calcNumber('5')">5</button>
+                                    <button class="btn btn-light" onclick="calcNumber('6')">6</button>
+                                    <button class="btn btn-warning" onclick="calcOperator('-')">-</button>
+                                    
+                                    <button class="btn btn-light" onclick="calcNumber('1')">1</button>
+                                    <button class="btn btn-light" onclick="calcNumber('2')">2</button>
+                                    <button class="btn btn-light" onclick="calcNumber('3')">3</button>
+                                    <button class="btn btn-warning" onclick="calcOperator('+')">+</button>
+                                    
+                                    <button class="btn btn-light" onclick="calcNumber('0')" style="grid-column: span 2;">0</button>
+                                    <button class="btn btn-light" onclick="calcNumber('.')">.</button>
+                                    <button class="btn btn-success" onclick="calcEquals()">=</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Snake Game and QR Scanner -->
+            <div class="row mb-4">
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-content">
+                            <h4>🐍 Snake Game</h4>
+                            <div style="text-align: center;">
+                                <canvas id="snakeCanvas" style="border: 2px solid #333; background: #f0f0f0; max-width: 100%;" width="400" height="400"></canvas>
+                                <div class="mt-3">
+                                    <p><strong>Score: <span id="snakeScore">0</span></strong></p>
+                                    <div class="mb-2">
+                                        <button class="btn btn-success btn-sm" onclick="changeSnakeDirection('up')">⬆️ Up</button>
+                                        <button class="btn btn-success btn-sm" onclick="changeSnakeDirection('down')">⬇️ Down</button>
+                                    </div>
+                                    <div class="mb-2">
+                                        <button class="btn btn-success btn-sm" onclick="changeSnakeDirection('left')">⬅️ Left</button>
+                                        <button class="btn btn-success btn-sm" onclick="changeSnakeDirection('right')">➡️ Right</button>
+                                    </div>
+                                    <button class="btn btn-primary" onclick="resetSnakeGame()">New Game</button>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <small><strong>Instructions:</strong> Use arrow buttons to control the snake. Eat the red food to grow and increase your score!</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-content">
+                            <h4>📱 QR Code Generator</h4>
+                            <div class="mb-3">
+                                <label class="form-label">Enter text to generate QR code:</label>
+                                <input type="text" id="qrInput" class="form-control" placeholder="Enter any text...">
+                                <button class="btn btn-primary mt-2" onclick="generateQRCode()">Generate QR Code</button>
+                            </div>
+                            <div id="qrCode" style="text-align: center; min-height: 200px; border: 1px dashed #ccc; padding: 1rem;">
+                                <p class="text-muted">QR code will appear here</p>
+                            </div>
+                            
+                            <hr class="my-4">
+                            
+                            <h5>URL to QR Code</h5>
+                            <div class="mb-3">
+                                <label class="form-label">Enter URL to generate QR code:</label>
+                                <input type="url" id="urlInput" class="form-control" placeholder="https://example.com">
+                                <button class="btn btn-success mt-2" onclick="urlToQR()">Generate URL QR</button>
+                            </div>
+                            <div id="urlQRCode" style="text-align: center; min-height: 200px; border: 1px dashed #ccc; padding: 1rem;">
+                                <p class="text-muted">URL QR code will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Todo App -->
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-image">
+                            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                                <!-- JavaScript Code Editor -->
+                                <rect x="20" y="30" width="160" height="140" rx="8" fill="rgba(255,255,255,0.9)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                                
+                                <!-- JavaScript Logo -->
+                                <rect x="70" y="40" width="60" height="25" rx="5" fill="#f7df1e"/>
+                                <text x="100" y="55" text-anchor="middle" fill="#2c3e50" font-size="12" font-weight="bold">JavaScript</text>
+                                
+                                <!-- Code Lines -->
+                                <text x="30" y="80" fill="#2c3e50" font-size="9" font-weight="bold">function</text>
+                                <text x="75" y="80" fill="#e74c3c" font-size="9">updateContent() {</text>
+                                
+                                <text x="40" y="95" fill="#8e44ad" font-size="8">const</text>
+                                <text x="65" y="95" fill="#2c3e50" font-size="8">element =</text>
+                                
+                                <text x="50" y="105" fill="#27ae60" font-size="8">document.getElementById('demo');</text>
+                                
+                                <text x="40" y="120" fill="#2c3e50" font-size="8">element.innerHTML =</text>
+                                <text x="40" y="130" fill="#e67e22" font-size="8">'Hello World!';</text>
+                                
+                                <text x="30" y="145" fill="#e74c3c" font-size="9">}</text>
+                            </svg>
+                        </div>
+                        <div class="card-content">
+                            <h4>JavaScript Programming</h4>
+                            <p>JavaScript brings interactivity and dynamic behavior to web applications. This portfolio demonstrates various JavaScript concepts:</p>
+                            
+                            <h5>JavaScript Features:</h5>
+                            <ul>
+                                <li>DOM manipulation</li>
+                                <li>Event handling</li>
+                                <li>Form validation</li>
+                                <li>Dynamic content updates</li>
+                                <li>Local storage</li>
+                                <li>Animations and effects</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="demo-card">
+                        <div class="card-content">
+                            <h4>JavaScript Project: To-Do List</h4>
+                            <div class="todo-app">
+                                <div class="input-group mb-3">
+                                    <input type="text" id="todoInput" class="form-control" placeholder="Add a new task..." maxlength="50">
+                                    <button class="btn btn-primary" onclick="addTodo()">
+                                        <span class="icon icon-plus"></span> Add
+                                    </button>
+                                </div>
+                                
+                                <div class="todo-stats mb-3">
+                                    <small class="text-muted">
+                                        Total: <span id="totalTasks">0</span> | 
+                                        Completed: <span id="completedTasks">0</span> | 
+                                        Remaining: <span id="remainingTasks">0</span>
+                                    </small>
+                                </div>
+                                
+                                <div id="todoList" class="todo-list">
+                                    <div class="text-center text-muted py-3">
+                                        <span class="icon" style="font-size: 2rem;">📋</span>
+                                        <p>No tasks yet. Add one above!</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="todo-actions mt-3">
+                                    <button class="btn btn-outline-warning btn-sm" onclick="clearCompleted()">
+                                        <span class="icon icon-trash"></span> Clear Completed
+                                    </button>
+                                    <button class="btn btn-outline-danger btn-sm" onclick="clearAll()">
+                                        <span class="icon icon-times"></span> Clear All
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-3">
+                                <small><strong>Features:</strong> Add/remove tasks, mark complete, local storage, real-time stats, input validation.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>CET138 Full Stack Development Portfolio</h5>
+                    <p>Demonstrating comprehensive web development skills across frontend and backend technologies.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5>Technologies Covered</h5>
+                    <div class="mt-2">
+                        <span class="icon text-danger me-2" style="font-size: 2rem;">🌐</span>
+                        <span class="icon text-primary me-2" style="font-size: 2rem;">🎨</span>
+                        <span class="icon text-purple me-2" style="font-size: 2rem;">📱</span>
+                        <span class="icon" style="font-size: 2rem; color: #f7df1e;">⚡</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2024 CET138 Portfolio. Created for educational purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation toggle for mobile
+        function toggleNav() {
+            const nav = document.getElementById('navbarNav');
+            nav.classList.toggle('show');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                document.getElementById('navbarNav').classList.remove('show');
+            });
+        });
+
+        // HTML Form Demo
+        document.getElementById('htmlForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            document.getElementById('htmlResult').innerHTML = `
+                <div class="alert alert-success">
+                    <strong>Form Submitted Successfully!</strong><br>
+                    Name: ${name}<br>
+                    Email: ${email}<br>
+                    Message: ${message}
+                </div>
+            `;
+        });
+
+        // CSS Demo
+        const colors = ['#3498db', '#e74c3c', '#2ecc71', '#f39c12', '#9b59b6', '#e67e22', '#1abc9c'];
+        let colorIndex = 0;
+
+        function changeColors() {
+            const demo = document.getElementById('cssDemo');
+            colorIndex = (colorIndex + 1) % colors.length;
+            const nextColorIndex = (colorIndex + 1) % colors.length;
+            demo.style.background = `linear-gradient(45deg, ${colors[colorIndex]}, ${colors[nextColorIndex]})`;
+            demo.style.transition = 'background 0.5s ease';
+        }
+
+        // Digital Clock
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            const dateString = now.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            const clockElement = document.getElementById('digitalClock');
+            const dateElement = document.getElementById('dateDisplay');
+            if (clockElement) clockElement.textContent = timeString;
+            if (dateElement) dateElement.textContent = dateString;
+        }
+
+        // Timer functionality
+        let timerInterval;
+        let timeLeft = 0; // Start from 00:00:00
+        let isRunning = false;
+        let isCountUp = true; // Count up timer
+
+        function updateTimerDisplay() {
+            const hours = Math.floor(timeLeft / 3600);
+            const minutes = Math.floor((timeLeft % 3600) / 60);
+            const seconds = timeLeft % 60;
+            const timerElement = document.getElementById('timerDisplay');
+            if (timerElement) {
+                if (hours > 0) {
+                    timerElement.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                } else {
+                    timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }
+            }
+        }
+
+        function startTimer() {
+            if (!isRunning) {
+                isRunning = true;
+                timerInterval = setInterval(() => {
+                    timeLeft++;
+                    updateTimerDisplay();
+                }, 1000);
+            }
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            timeLeft = 0;
+            updateTimerDisplay();
+        }
+
+        // Tic-Tac-Toe Game
+        let currentPlayer = 'X';
+        let gameBoard = ['', '', '', '', '', '', '', '', ''];
+        let gameActive = true;
+
+        const winningCombinations = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+            [0, 4, 8], [2, 4, 6] // Diagonals
+        ];
+
+        function makeMove(index) {
+            if (gameBoard[index] === '' && gameActive) {
+                gameBoard[index] = currentPlayer;
+                const cells = document.querySelectorAll('.tictactoe-cell');
+                if (cells[index]) {
+                    cells[index].textContent = currentPlayer;
+                    cells[index].classList.add(currentPlayer.toLowerCase());
+                }
+                
+                if (checkWinner()) {
+                    const statusElement = document.getElementById('gameStatus');
+                    if (statusElement) statusElement.textContent = `Player ${currentPlayer} wins!`;
+                    gameActive = false;
+                    highlightWinner();
+                } else if (gameBoard.every(cell => cell !== '')) {
+                    const statusElement = document.getElementById('gameStatus');
+                    if (statusElement) statusElement.textContent = "It's a draw!";
+                    gameActive = false;
+                } else {
+                    currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+                    const statusElement = document.getElementById('gameStatus');
+                    if (statusElement) statusElement.textContent = `Player ${currentPlayer}'s turn`;
+                }
+            }
+        }
+
+        function checkWinner() {
+            return winningCombinations.some(combination => {
+                return combination.every(index => {
+                    return gameBoard[index] === currentPlayer;
+                });
+            });
+        }
+
+        function highlightWinner() {
+            winningCombinations.forEach(combination => {
+                if (combination.every(index => gameBoard[index] === currentPlayer)) {
+                    combination.forEach(index => {
+                        const cells = document.querySelectorAll('.tictactoe-cell');
+                        if (cells[index]) cells[index].classList.add('winner');
+                    });
+                }
+            });
+        }
+
+        function resetGame() {
+            gameBoard = ['', '', '', '', '', '', '', '', ''];
+            currentPlayer = 'X';
+            gameActive = true;
+            const statusElement = document.getElementById('gameStatus');
+            if (statusElement) statusElement.textContent = "Player X's turn";
+            document.querySelectorAll('.tictactoe-cell').forEach(cell => {
+                cell.textContent = '';
+                cell.className = 'tictactoe-cell';
+            });
+        }
+
+        // Calculator functionality
+        let calcDisplay = '0';
+        let calcPreviousValue = null;
+        let calcCurrentOperator = null;
+        let calcWaitingForOperand = false;
+
+        function updateCalcDisplay() {
+            const displayElement = document.getElementById('calcDisplay');
+            if (displayElement) displayElement.value = calcDisplay;
+        }
+
+        function calcNumber(num) {
+            if (calcWaitingForOperand) {
+                calcDisplay = num;
+                calcWaitingForOperand = false;
+            } else {
+                calcDisplay = calcDisplay === '0' ? num : calcDisplay + num;
+            }
+            updateCalcDisplay();
+        }
+
+        function calcOperator(op) {
+            const inputValue = parseFloat(calcDisplay);
+            
+            if (calcPreviousValue === null) {
+                calcPreviousValue = inputValue;
+            } else if (calcCurrentOperator) {
+                const result = performCalculation(calcPreviousValue, inputValue, calcCurrentOperator);
+                calcDisplay = String(result);
+                calcPreviousValue = result;
+            }
+            
+            calcWaitingForOperand = true;
+            calcCurrentOperator = op;
+            updateCalcDisplay();
+        }
+
+        function performCalculation(firstValue, secondValue, operator) {
+            switch (operator) {
+                case '+': return firstValue + secondValue;
+                case '-': return firstValue - secondValue;
+                case '*': return firstValue * secondValue;
+                case '/': return firstValue / secondValue;
+                case '%': return firstValue % secondValue;
+                default: return secondValue;
+            }
+        }
+
+        function calcEquals() {
+            if (!calcCurrentOperator || calcPreviousValue === null) return;
+            
+            const inputValue = parseFloat(calcDisplay);
+            const result = performCalculation(calcPreviousValue, inputValue, calcCurrentOperator);
+            calcDisplay = String(result);
+            calcPreviousValue = null;
+            calcCurrentOperator = null;
+            calcWaitingForOperand = true;
+            updateCalcDisplay();
+        }
+
+        function calcClear() {
+            calcDisplay = '0';
+            calcPreviousValue = null;
+            calcCurrentOperator = null;
+            calcWaitingForOperand = false;
+            updateCalcDisplay();
+        }
+
+        function calcDelete() {
+            if (calcDisplay.length > 1) {
+                calcDisplay = calcDisplay.slice(0, -1);
+            } else {
+                calcDisplay = '0';
+            }
+            updateCalcDisplay();
+        }
+
+        // CSS Animation Controls
+        function toggleAnimation() {
+            const demo = document.getElementById('cssDemo');
+            if (demo.style.animationPlayState === 'paused') {
+                demo.style.animationPlayState = 'running';
+            } else {
+                demo.style.animationPlayState = 'paused';
+            }
+        }
+
+        function toggleAllAnimations() {
+            const elements = document.querySelectorAll('.css-effect-demo');
+            elements.forEach(element => {
+                if (element.style.animationPlayState === 'paused') {
+                    element.style.animationPlayState = 'running';
+                } else {
+                    element.style.animationPlayState = 'paused';
+                }
+            });
+        }
+
+        function changeAnimationSpeed(speed) {
+            const elements = document.querySelectorAll('.css-effect-demo');
+            let duration;
+            switch(speed) {
+                case 'fast':
+                    duration = '0.5s';
+                    break;
+                case 'slow':
+                    duration = '3s';
+                    break;
+                default:
+                    duration = '1s';
+            }
+            elements.forEach(element => {
+                element.style.animationDuration = duration;
+                element.style.transitionDuration = duration;
+            });
+        }
+
+        function addRandomEffect() {
+            const effects = [
+                'shake', 'bounce', 'pulse', 'flip', 'zoomIn', 'slideInRight', 
+                'slideInLeft', 'fadeInScale', 'rainbow', 'morphing', 'neon', 
+                'matrix', 'elastic', 'wobble', 'heartbeat', 'typing', 'blink',
+                'slideUp', 'slideDown', 'spin', 'bounceIn', 'fadeInUp', 
+                'slideInUp', 'hinge', 'jackInTheBox', 'rollIn', 'rollOut'
+            ];
+            
+            const randomEffect = effects[Math.floor(Math.random() * effects.length)];
+            const elements = document.querySelectorAll('.css-effect-demo');
+            
+            elements.forEach(element => {
+                element.style.animation = `${randomEffect} 2s ease-in-out`;
+                setTimeout(() => {
+                    element.style.animation = '';
+                }, 2000);
+            });
+        }
+
+        // Advanced CSS Effects
+        function addGlowEffect(element) {
+            element.style.boxShadow = '0 0 20px rgba(255,255,255,0.8)';
+            setTimeout(() => {
+                element.style.boxShadow = '';
+            }, 1000);
+        }
+
+        function addRainbowEffect(element) {
+            element.style.animation = 'rainbow 2s linear infinite';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 2000);
+        }
+
+        function addMorphingEffect(element) {
+            element.style.animation = 'morphing 3s ease-in-out infinite';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 3000);
+        }
+
+        function addNeonEffect(element) {
+            element.style.animation = 'neon 1s ease-in-out infinite alternate';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 2000);
+        }
+
+        function addElasticEffect(element) {
+            element.style.animation = 'elastic 1s ease-in-out';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 1000);
+        }
+
+        function addWobbleEffect(element) {
+            element.style.animation = 'wobble 1s ease-in-out';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 1000);
+        }
+
+        function addHeartbeatEffect(element) {
+            element.style.animation = 'heartbeat 1s ease-in-out';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 1000);
+        }
+
+        function addSpinEffect(element) {
+            element.style.animation = 'spin 2s linear infinite';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 2000);
+        }
+
+        function addBounceInEffect(element) {
+            element.style.animation = 'bounceIn 1s ease-in-out';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 1000);
+        }
+
+        function addFlipEffect(element) {
+            element.style.animation = 'flip 2s ease-in-out';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 2000);
+        }
+
+        function addMatrixEffect(element) {
+            element.style.animation = 'matrix 3s ease-in-out';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 3000);
+        }
+
+        function addJackInTheBoxEffect(element) {
+            element.style.animation = 'jackInTheBox 1s ease-in-out';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 1000);
+        }
+
+        function addRollInEffect(element) {
+            element.style.animation = 'rollIn 1s ease-in-out';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 1000);
+        }
+
+        function addHingeEffect(element) {
+            element.style.animation = 'hinge 2s ease-in-out';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 2000);
+        }
+
+        // Transform Playground Functions
+        function applyTransform(transform) {
+            const playground = document.getElementById('transformPlayground');
+            if (playground) {
+                playground.style.transform = transform;
+            }
+        }
+
+        function resetTransform() {
+            const playground = document.getElementById('transformPlayground');
+            if (playground) {
+                playground.style.transform = 'none';
+            }
+        }
+
+        // Add hover effects to transform playground
+        document.addEventListener('DOMContentLoaded', function() {
+            const playground = document.getElementById('transformPlayground');
+            if (playground) {
+                playground.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.02) rotate(2deg)';
+                });
+                
+                playground.addEventListener('mouseleave', function() {
+                    this.style.transform = 'none';
+                });
+            }
+        });
+
+        // CSS Filter Functions
+        function applyFilter(filter) {
+            const playground = document.getElementById('filterPlayground');
+            if (playground) {
+                playground.style.filter = filter;
+            }
+        }
+
+        function resetFilter() {
+            const playground = document.getElementById('filterPlayground');
+            if (playground) {
+                playground.style.filter = 'none';
+            }
+        }
+
+        // CSS Clip Path Functions
+        function applyClipPath(clipPath) {
+            const playground = document.getElementById('clipPathPlayground');
+            if (playground) {
+                playground.style.clipPath = clipPath;
+            }
+        }
+
+        function resetClipPath() {
+            const playground = document.getElementById('clipPathPlayground');
+            if (playground) {
+                playground.style.clipPath = 'none';
+            }
+        }
+
+        // CSS Blend Mode Functions
+        function applyBlendMode(blendMode) {
+            const blendLayer = document.getElementById('blendLayer');
+            if (blendLayer) {
+                blendLayer.style.mixBlendMode = blendMode;
+            }
+        }
+
+        // Snake Game Variables
+        let snake = [{x: 10, y: 10}];
+        let food = {x: 15, y: 15};
+        let dx = 0;
+        let dy = 0;
+        let score = 0;
+        let gameLoop;
+        let gameSpeed = 150;
+        const gridSize = 20;
+
+        // Snake Game Functions
+        function initSnakeGame() {
+            const canvas = document.getElementById('snakeCanvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            canvas.width = 400;
+            canvas.height = 400;
+            
+            // Start game loop
+            gameLoop = setInterval(() => {
+                moveSnake();
+                drawSnake(ctx);
+                checkCollision();
+            }, gameSpeed);
+        }
+
+        function moveSnake() {
+            const head = {x: snake[0].x + dx, y: snake[0].y + dy};
+            snake.unshift(head);
+            
+            if (head.x === food.x && head.y === food.y) {
+                score += 10;
+                generateFood();
+                document.getElementById('snakeScore').textContent = score;
+            } else {
+                snake.pop();
+            }
+        }
+
+        function drawSnake(ctx) {
+            // Clear canvas
+            ctx.fillStyle = '#f0f0f0';
+            ctx.fillRect(0, 0, 400, 400);
+            
+            // Draw snake
+            ctx.fillStyle = '#4CAF50';
+            snake.forEach(segment => {
+                ctx.fillRect(segment.x * 20, segment.y * 20, 18, 18);
+            });
+            
+            // Draw food
+            ctx.fillStyle = '#FF5722';
+            ctx.fillRect(food.x * 20, food.y * 20, 18, 18);
+        }
+
+        function generateFood() {
+            food = {
+                x: Math.floor(Math.random() * gridSize),
+                y: Math.floor(Math.random() * gridSize)
+            };
+        }
+
+        function checkCollision() {
+            const head = snake[0];
+            
+            // Wall collision
+            if (head.x < 0 || head.x >= gridSize || head.y < 0 || head.y >= gridSize) {
+                gameOver();
+            }
+            
+            // Self collision
+            for (let i = 1; i < snake.length; i++) {
+                if (head.x === snake[i].x && head.y === snake[i].y) {
+                    gameOver();
+                }
+            }
+        }
+
+        function gameOver() {
+            clearInterval(gameLoop);
+            alert(`Game Over! Score: ${score}`);
+            resetSnakeGame();
+        }
+
+        function resetSnakeGame() {
+            snake = [{x: 10, y: 10}];
+            food = {x: 15, y: 15};
+            dx = 0;
+            dy = 0;
+            score = 0;
+            document.getElementById('snakeScore').textContent = score;
+            initSnakeGame();
+        }
+
+        function changeSnakeDirection(direction) {
+            switch(direction) {
+                case 'up':
+                    if (dy !== 1) { dx = 0; dy = -1; }
+                    break;
+                case 'down':
+                    if (dy !== -1) { dx = 0; dy = 1; }
+                    break;
+                case 'left':
+                    if (dx !== 1) { dx = -1; dy = 0; }
+                    break;
+                case 'right':
+                    if (dx !== -1) { dx = 1; dy = 0; }
+                    break;
+            }
+        }
+
+        // QR Code Generator
+        function generateQRCode() {
+            const text = document.getElementById('qrInput').value;
+            if (!text) {
+                alert('Please enter text to generate QR code');
+                return;
+            }
+            
+            const qrContainer = document.getElementById('qrCode');
+            qrContainer.innerHTML = '';
+            
+            // Simple QR code generation using a library or API
+            // For demo purposes, we'll create a visual representation
+            const canvas = document.createElement('canvas');
+            canvas.width = 200;
+            canvas.height = 200;
+            const ctx = canvas.getContext('2d');
+            
+            // Create a simple QR-like pattern
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, 200, 200);
+            
+            // Add some white squares to simulate QR code
+            for (let i = 0; i < 10; i++) {
+                for (let j = 0; j < 10; j++) {
+                    if (Math.random() > 0.5) {
+                        ctx.fillStyle = '#fff';
+                        ctx.fillRect(i * 20, j * 20, 18, 18);
+                    }
+                }
+            }
+            
+            qrContainer.appendChild(canvas);
+        }
+
+        // URL to QR Code
+        function urlToQR() {
+            const url = document.getElementById('urlInput').value;
+            if (!url) {
+                alert('Please enter a URL');
+                return;
+            }
+            
+            const qrContainer = document.getElementById('urlQRCode');
+            qrContainer.innerHTML = '';
+            
+            // Create QR code for URL
+            const canvas = document.createElement('canvas');
+            canvas.width = 200;
+            canvas.height = 200;
+            const ctx = canvas.getContext('2d');
+            
+            // Create a simple QR-like pattern
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, 200, 200);
+            
+            // Add some white squares to simulate QR code
+            for (let i = 0; i < 10; i++) {
+                for (let j = 0; j < 10; j++) {
+                    if (Math.random() > 0.5) {
+                        ctx.fillStyle = '#fff';
+                        ctx.fillRect(i * 20, j * 20, 18, 18);
+                    }
+                }
+            }
+            
+            qrContainer.appendChild(canvas);
+        }
+
+        // Todo App JavaScript
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+        let todoIdCounter = todos.length > 0 ? Math.max(...todos.map(t => t.id)) + 1 : 1;
+
+        // Initialize all apps
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize clock
+            updateClock();
+            setInterval(updateClock, 1000);
+            
+            // Initialize timer
+            updateTimerDisplay();
+            
+            // Initialize calculator
+            updateCalcDisplay();
+            
+            // Initialize Snake game
+            initSnakeGame();
+            
+            // Initialize todo app
+            renderTodos();
+            updateStats();
+            
+            // Add enter key support for todo input
+            const todoInput = document.getElementById('todoInput');
+            if (todoInput) {
+                todoInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        addTodo();
+                    }
+                });
+            }
+            
+            // Add keyboard support for Snake game
+            document.addEventListener('keydown', function(e) {
+                switch(e.key) {
+                    case 'ArrowUp':
+                        e.preventDefault();
+                        changeSnakeDirection('up');
+                        break;
+                    case 'ArrowDown':
+                        e.preventDefault();
+                        changeSnakeDirection('down');
+                        break;
+                    case 'ArrowLeft':
+                        e.preventDefault();
+                        changeSnakeDirection('left');
+                        break;
+                    case 'ArrowRight':
+                        e.preventDefault();
+                        changeSnakeDirection('right');
+                        break;
+                }
+            });
+        });
+
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            if (!input) return;
+            
+            const text = input.value.trim();
+            
+            if (text === '') {
+                input.style.borderColor = '#dc3545';
+                input.placeholder = 'Please enter a task!';
+                setTimeout(() => {
+                    input.style.borderColor = '';
+                    input.placeholder = 'Add a new task...';
+                }, 2000);
+                return;
+            }
+            
+            const todo = {
+                id: todoIdCounter++,
+                text: text,
+                completed: false,
+                createdAt: new Date().toISOString()
+            };
+            
+            todos.unshift(todo);
+            input.value = '';
+            saveTodos();
+            renderTodos();
+            updateStats();
+            
+            // Success feedback
+            input.style.borderColor = '#28a745';
+            setTimeout(() => {
+                input.style.borderColor = '';
+            }, 1000);
+        }
+
+        function toggleTodo(id) {
+            const todo = todos.find(t => t.id === id);
+            if (todo) {
+                todo.completed = !todo.completed;
+                saveTodos();
+                renderTodos();
+                updateStats();
+            }
+        }
+
+        function deleteTodo(id) {
+            todos = todos.filter(t => t.id !== id);
+            saveTodos();
+            renderTodos();
+            updateStats();
+        }
+
+        function clearCompleted() {
+            const completedCount = todos.filter(t => t.completed).length;
+            if (completedCount === 0) {
+                alert('No completed tasks to clear!');
+                return;
+            }
+            
+            if (confirm(`Delete ${completedCount} completed task(s)?`)) {
+                todos = todos.filter(t => !t.completed);
+                saveTodos();
+                renderTodos();
+                updateStats();
+            }
+        }
+
+        function clearAll() {
+            if (todos.length === 0) {
+                alert('No tasks to clear!');
+                return;
+            }
+            
+            if (confirm(`Delete all ${todos.length} task(s)?`)) {
+                todos = [];
+                saveTodos();
+                renderTodos();
+                updateStats();
+            }
+        }
+
+        function renderTodos() {
+            const todoList = document.getElementById('todoList');
+            if (!todoList) return;
+            
+            if (todos.length === 0) {
+                todoList.innerHTML = `
+                    <div class="text-center text-muted py-3">
+                        <span class="icon" style="font-size: 2rem;">📋</span>
+                        <p>No tasks yet. Add one above!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            todoList.innerHTML = todos.map(todo => `
+                <div class="todo-item ${todo.completed ? 'completed' : ''}">
+                    <input type="checkbox" class="todo-checkbox" 
+                           ${todo.completed ? 'checked' : ''} 
+                           onchange="toggleTodo(${todo.id})">
+                    <span class="todo-text">${escapeHtml(todo.text)}</span>
+                    <button class="todo-delete" onclick="deleteTodo(${todo.id})" title="Delete task">
+                        ❌
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            const total = todos.length;
+            const completed = todos.filter(t => t.completed).length;
+            const remaining = total - completed;
+            
+            const totalElement = document.getElementById('totalTasks');
+            const completedElement = document.getElementById('completedTasks');
+            const remainingElement = document.getElementById('remainingTasks');
+            
+            if (totalElement) totalElement.textContent = total;
+            if (completedElement) completedElement.textContent = completed;
+            if (remainingElement) remainingElement.textContent = remaining;
+        }
+
+        function saveTodos() {
+            localStorage.setItem('todos', JSON.stringify(todos));
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (navbar) {
+                if (window.scrollY > 50) {
+                    navbar.style.background = 'rgba(44, 62, 80, 0.98)';
+                } else {
+                    navbar.style.background = 'rgba(44, 62, 80, 0.95)';
+                }
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9752af915079ee00',t:'MTc1NjIwNDU2Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
